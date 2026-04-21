@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yashomati MK — Neural Portfolio</title>
+  <meta name="description" content="Futuristic AI technology portfolio for Yashomati MK with exact resume summary and exact experience text." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=supreme@400,500,700,800&f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+      --text-hero: clamp(3rem, 0.5rem + 7vw, 8rem);
+      --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+      --bg: #f3f7ff;
+      --surface: rgba(255,255,255,.78);
+      --surface-2: rgba(235,243,255,.88);
+      --border: rgba(50,90,170,.16);
+      --text: #0c1631;
+      --muted: #576887;
+      --faint: #8090ac;
+      --primary: #0c8fff;
+      --secondary: #26ffd0;
+      --accent: #9a6cff;
+      --inverse: #07101f;
+      --shadow: 0 24px 80px rgba(15,35,80,.16);
+      --font-body: 'Supreme', 'Inter', sans-serif;
+      --font-display: 'Clash Display', 'Segoe UI', sans-serif;
+      --radius: 28px;
+      --content: 1280px;
+      --transition: 220ms cubic-bezier(.16,1,.3,1);
+    }
+    [data-theme="dark"] {
+      --bg: #030711;
+      --surface: rgba(9,14,28,.72);
+      --surface-2: rgba(14,22,42,.92);
+      --border: rgba(122,188,255,.14);
+      --text: #eef6ff;
+      --muted: #9ab0d0;
+      --faint: #677b9c;
+      --primary: #59c7ff;
+      --secondary: #3cffcf;
+      --accent: #9f7bff;
+      --inverse: #03101d;
+      --shadow: 0 28px 100px rgba(0,0,0,.44);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.7;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 12%, rgba(89,199,255,.16), transparent 18%),
+        radial-gradient(circle at 82% 16%, rgba(159,123,255,.14), transparent 22%),
+        radial-gradient(circle at 68% 74%, rgba(60,255,207,.12), transparent 24%),
+        linear-gradient(180deg, #02050d 0%, #030711 45%, #01040b 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+    body::before {
+      background:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(circle at center, black 34%, transparent 84%);
+      opacity: .35;
+    }
+    body::after {
+      background: conic-gradient(from 180deg at 50% 50%, transparent, rgba(89,199,255,.06), transparent, rgba(159,123,255,.06), transparent);
+      filter: blur(70px);
+      animation: rotateGlow 18s linear infinite;
+    }
+    @keyframes rotateGlow { from { transform: rotate(0deg) scale(1.15); } to { transform: rotate(360deg) scale(1.15); } }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; border: none; background: none; cursor: pointer; }
+    img, svg { display:block; max-width:100%; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 10px; }
+    .skip-link { position:absolute; left:-999px; top:0; background:var(--primary); color:#02101d; padding:.8rem 1rem; z-index:100; }
+    .skip-link:focus { left:1rem; top:1rem; }
+    .shell { width:min(calc(100% - 1.2rem), var(--content)); margin:0 auto; }
+    .glass {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.018)),
+        var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.05), inset 0 0 0 1px rgba(255,255,255,.01);
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+    }
+    header {
+      position: sticky; top:0; z-index:60;
+      background: rgba(2,7,16,.58);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(122,188,255,.08);
+    }
+    .nav {
+      min-height: 80px;
+      display:flex; align-items:center; justify-content:space-between; gap:var(--space-4);
+    }
+    .brand { display:flex; align-items:center; gap:var(--space-3); }
+    .brand-mark {
+      width:52px; height:52px; border-radius:18px; position:relative; overflow:hidden; flex-shrink:0;
+      display:grid; place-items:center; color:var(--text);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(89,199,255,.22), transparent 48%),
+        linear-gradient(135deg, rgba(89,199,255,.12), rgba(159,123,255,.18));
+      border:1px solid rgba(255,255,255,.09);
+      box-shadow: inset 0 0 34px rgba(89,199,255,.10), 0 0 36px rgba(89,199,255,.12);
+    }
+    .brand-mark::before,
+    .brand-mark::after {
+      content:""; position:absolute; inset:9px; border-radius:13px; border:1px solid rgba(255,255,255,.08);
+    }
+    .brand-mark::after { inset:15px; border-color: rgba(60,255,207,.16); }
+    .brand-copy strong {
+      display:block; font-family:var(--font-display); letter-spacing:.12em; text-transform:uppercase; font-size:1.02rem;
+    }
+    .brand-copy span {
+      display:block; font-size:var(--text-xs); color:var(--muted); letter-spacing:.18em; text-transform:uppercase;
+    }
+    .nav-actions { display:flex; align-items:center; gap:var(--space-3); flex-wrap:wrap; }
+    .nav-link, .theme-btn, .cta {
+      min-height:44px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .nav-link {
+      padding:0 .95rem; color:var(--muted); border:1px solid transparent;
+    }
+    .nav-link:hover { color:var(--text); border-color:rgba(122,188,255,.18); background:rgba(255,255,255,.03); }
+    .cta {
+      padding:0 1.1rem; font-weight:800; color:#03101d;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      box-shadow: 0 0 36px rgba(89,199,255,.18);
+    }
+    .cta:hover, .theme-btn:hover { transform: translateY(-1px); }
+    .theme-btn {
+      width:44px; border:1px solid rgba(122,188,255,.16); background:rgba(255,255,255,.03); color:var(--text);
+    }
+    main { padding: var(--space-10) 0 var(--space-20); }
+    .hero {
+      display:grid; grid-template-columns: 1fr; gap:var(--space-5); padding-top:var(--space-5);
+    }
+    .hero-main {
+      border-radius: 34px;
+      padding: clamp(1.4rem, 2vw, 2.8rem);
+      position:relative; overflow:hidden;
+      min-height: auto;
+      display:flex; flex-direction:column; justify-content:space-between;
+      isolation:isolate;
+    }
+    .hero-main::before {
+      content:""; position:absolute; inset:0;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(89,199,255,.18), transparent 22%),
+        radial-gradient(circle at 84% 24%, rgba(159,123,255,.16), transparent 22%),
+        radial-gradient(circle at 72% 72%, rgba(60,255,207,.10), transparent 28%),
+        linear-gradient(125deg, rgba(255,255,255,.03), transparent 42%);
+      z-index:-2;
+    }
+    .hero-main::after {
+      content:""; position:absolute; inset:1px; border-radius:inherit;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,.02));
+      z-index:-1;
+      pointer-events:none;
+    }
+    .tag {
+      display:inline-flex; align-items:center; gap:.7rem; width:fit-content;
+      padding:.55rem .95rem; border-radius:999px;
+      background:rgba(89,199,255,.08); color:var(--primary);
+      border:1px solid rgba(89,199,255,.18);
+      text-transform:uppercase; letter-spacing:.18em; font-size:var(--text-xs); font-weight:800;
+    }
+    .tag b {
+      width:.6rem; height:.6rem; border-radius:50%; display:block;
+      background: var(--secondary); box-shadow: 0 0 16px var(--secondary);
+    }
+    h1,h2,h3 { font-family:var(--font-display); letter-spacing:-.04em; line-height:1.02; }
+    h2 {
+      letter-spacing: 2px;
+    }
+    h1 { font-size:var(--text-hero); max-width:9ch; margin-top:var(--space-5); }
+    .holo {
+      color:transparent;
+      background: linear-gradient(90deg, #ffffff, #9dddff 34%, #5effd6 60%, #c3b2ff 86%, #ffffff);
+      -webkit-background-clip:text; background-clip:text;
+      text-shadow: 0 0 22px rgba(89,199,255,.18), 0 0 52px rgba(89,199,255,.08);
+    }
+    .subcopy {
+      margin-top:var(--space-6); max-width:64ch; color:var(--muted); font-size:var(--text-lg);
+    }
+    .hero-stats {
+      margin-top:var(--space-8);
+      display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:var(--space-2);
+    }
+    .stat {
+      padding:1rem 1rem 1.1rem; border-radius:22px;
+      border:1px solid rgba(122,188,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.015));
+      position:relative; overflow:hidden;
+    }
+    .stat::before {
+      content:""; position:absolute; left:0; top:0; width:100%; height:1px;
+      background: linear-gradient(90deg, transparent, rgba(89,199,255,.6), transparent);
+    }
+    .stat strong { display:block; font-size:var(--text-xl); }
+    .stat span { display:block; margin-top:.25rem; color:var(--muted); font-size:var(--text-sm); }
+    .panel {
+      border-radius:30px; padding:var(--space-6); position:relative; overflow:hidden;
+    }
+    .panel::before {
+      content:""; position:absolute; inset:auto -18% -40% auto; width:220px; height:220px; border-radius:50%;
+      background: radial-gradient(circle, rgba(89,199,255,.22), transparent 70%);
+      pointer-events:none;
+    }
+    .kicker {
+      display:inline-flex; width:fit-content; margin-bottom:var(--space-4);
+      padding:.45rem .78rem; border-radius:999px; border:1px solid rgba(255,255,255,.08);
+      color:var(--primary); background:rgba(255,255,255,.03);
+      text-transform:uppercase; letter-spacing:.16em; font-size:var(--text-xs); font-weight:800;
+    }
+    .orbits {
+      position:relative; aspect-ratio:1/1; border-radius:24px; min-height:260px;
+      background:
+        radial-gradient(circle at center, rgba(89,199,255,.14), transparent 18%),
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      border:1px solid rgba(122,188,255,.1);
+      overflow:hidden;
+    }
+    .ring, .core, .node {
+      position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%); border-radius:50%;
+    }
+    .ring { border:1px solid rgba(122,188,255,.14); }
+    .ring.r1 { width:72%; height:72%; }
+    .ring.r2 { width:48%; height:48%; }
+    .ring.r3 { width:24%; height:24%; }
+    .core {
+      width:16%; height:16%; background: radial-gradient(circle, var(--secondary), var(--primary));
+      box-shadow: 0 0 24px rgba(60,255,207,.35), 0 0 50px rgba(89,199,255,.26);
+    }
+    .node {
+      width:12px; height:12px; background:var(--primary); box-shadow:0 0 16px rgba(89,199,255,.65);
+      animation: orbit 10s linear infinite;
+      transform-origin: 0 0;
+    }
+    .n1 { animation-duration: 8s; }
+    .n2 { animation-duration: 11s; background: var(--secondary); box-shadow:0 0 16px rgba(60,255,207,.65); }
+    .n3 { animation-duration: 13s; background: var(--accent); box-shadow:0 0 16px rgba(159,123,255,.65); }
+    @keyframes orbit { from { transform: rotate(0deg) translateX(96px) rotate(0deg); } to { transform: rotate(360deg) translateX(96px) rotate(-360deg); } }
+    .readout { display: grid;
+  grid-template-columns: 1fr 1fr;  /* 🔥 2 columns */
+  gap: 16px; }
+    .readout-item {
+    display: flex;
+    flex-direction: column; /* 🔥 stack label + value */
+    gap: 6px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(122,188,255,.1);
+    background: rgba(255,255,255,.03);
+    transition: 0.2s ease;
+  }
+  .readout-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(89,199,255,.4);
+    box-shadow: 0 0 20px rgba(89,199,255,.1);
+  }
+    .readout-item span {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--secondary);
+    }
+
+    .readout-item div {
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .section { padding-top: clamp(var(--space-8), 6vw, var(--space-16)); }
+    .section-head {
+      display:flex; justify-content:space-between; align-items:end; gap:var(--space-5); margin-bottom:var(--space-6);
+    }
+    .section-head p { max-width:60ch; color:var(--muted); }
+    h2 { font-size:var(--text-2xl); }
+    h3 { font-size:var(--text-xl); }
+    .card-grid { display:grid; grid-template-columns: 1.1fr .9fr .9fr; gap:var(--space-5); }
+    .card, .summary-block, .experience-block, .meta-card, .contact-card {
+      border-radius:30px; padding:var(--space-6); position:relative; overflow:hidden;
+    }
+    .card::after, .summary-block::after, .experience-block::after, .meta-card::after, .contact-card::after {
+      content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+      background: linear-gradient(135deg, rgba(255,255,255,.04), transparent 36%, transparent 68%, rgba(89,199,255,.04));
+    }
+    .card p, .summary-block p, .meta-card p, .contact-card p { color:var(--muted); }
+    .skill-card ul { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:var(--space-4); }
+    .skill-card li {
+      list-style:none; padding:.62rem .86rem; border-radius:999px; font-size:var(--text-sm);
+      border:1px solid rgba(122,188,255,.13); background:rgba(255,255,255,.03);
+      box-shadow: inset 0 0 18px rgba(255,255,255,.018);
+    }
+    .summary-block p { font-size:var(--text-lg); max-width:72ch; }
+    .experience-block { padding:var(--space-6); }
+    .exp-head {
+      display:grid; grid-template-columns: 220px 1fr; gap:var(--space-5); align-items:start; margin-bottom:var(--space-5);
+    }
+    .exp-date {
+      color:var(--secondary); text-transform:uppercase; letter-spacing:.16em; font-weight:800; font-size:var(--text-sm);
+    }
+    .company { color:var(--primary); font-weight:700; margin-top:.4rem; }
+    .exp-list { display:grid; gap:var(--space-3); }
+    .exp-list li {
+      list-style:none; position:relative; padding:1rem 1rem 1rem 1.25rem;
+      border-radius:20px; border:1px solid rgba(122,188,255,.1); background:rgba(255,255,255,.024); color:var(--muted);
+    }
+    .exp-list li::before {
+      content:""; position:absolute; left:.7rem; top:1.43rem; width:.38rem; height:.38rem; border-radius:50%;
+      background:var(--primary); box-shadow:0 0 14px rgba(89,199,255,.64);
+    }
+    .split { display:grid; grid-template-columns: .85fr 1.15fr; gap:var(--space-5); }
+    .meta-list, .cert-list, .contact-list { display:grid; gap:var(--space-3); margin-top:var(--space-4); }
+    .meta-item, .cert-item, .contact-item {
+      padding:1rem; border-radius:20px; border:1px solid rgba(122,188,255,.1); background:rgba(255,255,255,.024);
+    }
+    .contact-list { grid-template-columns:repeat(2,1fr); }
+    .link { color:var(--primary); font-weight:800; word-break:break-word; }
+    footer { padding: var(--space-10) 0 var(--space-6); color: var(--faint); font-size: var(--text-sm); }
+    .reveal { opacity:0; transform:translateY(22px); transition: opacity 700ms ease, transform 700ms ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .tech-table {
+      border-radius: 24px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .table-header {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      padding: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 1px solid rgba(122,188,255,.2);
+      background: rgba(255,255,255,.02);
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      padding: 18px;
+      border-bottom: 1px solid rgba(122,188,255,.08);
+      transition: 0.25s ease;
+    }
+
+    .table-row:hover {
+      background: rgba(255,255,255,0.03);
+      transform: translateX(4px);
+    }
+
+    .table-row div:first-child {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .table-row div:last-child {
+      color: var(--muted);
+    }
+    @media (max-width: 1140px) {
+      .hero, .card-grid, .split, .contact-list { grid-template-columns:1fr; }
+      .hero-stats { grid-template-columns:1fr; }
+      .exp-head { grid-template-columns:1fr; }
+    }
+    @media (max-width: 760px) {
+      .shell { width:min(calc(100% - .9rem), var(--content)); }
+      .nav { min-height:72px; }
+      .nav-link { display:none; }
+      .brand-copy span { display:none; }
+      .hero-main { min-height:auto; }
+      h1 { max-width:11ch; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      body::after, .node { animation:none; }
+      .reveal, .reveal.visible { opacity:1; transform:none; transition:none; }
+      * { transition-duration:.01ms !important; animation-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header>
+    <div class="shell nav">
+      <a href="#top" class="brand" aria-label="Yashomati portfolio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 21 7v10l-9 5-9-5V7z"></path>
+            <path d="M12 2v20"></path>
+            <path d="M3 7 12 12 21 7"></path>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Yashomati</strong>
+          <span>AI Engineer</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="#summary">Summary</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#experience">Experience</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="cta" href="mailto:mkyashomati@gmail.com">Connect</a>
+        <button class="theme-btn" type="button" aria-label="Switch color theme" data-theme-toggle>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="shell">
+    <section class="hero" id="summary">
+      <article class="hero-main glass reveal">
+        <div>
+          <div class="tag"><b></b> Backend Engineer | Python | AI & LLM Systems | Data Analysis</div>
+          <br><br>
+          <h2><span class="holo">Intelligent</span> backend engineering for the next wave of AI technology.</h2>
+          <p class="subcopy">Engineering intelligent, end-to-end AI systems. Expertise in automation platforms across fintech, audit, and enterprise domains, delivering agentic workflows, scalable document intelligence pipelines, real-time services, and background job processing through the efficient adoption of emerging tech.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="skills">
+    <div class="section-head reveal">
+      <div>
+        <h2>Technology Matrix</h2>
+      </div>
+    </div>
+
+    <div class="tech-table glass reveal">
+
+      <!-- Programming -->
+      <div class="table-row">
+        <div>Programming</div>
+        <div>
+          <strong>Languages:</strong> Python, JavaScript (basic), SQL, Cypher
+        </div>
+      </div>
+
+      <!-- Frameworks -->
+      <div class="table-row">
+        <div>Frameworks</div>
+        <div>
+          <strong>Full-stack Frameworks:</strong> FastAPI, Flask <br><br>
+          <strong>Data Science and Visualisation Frameworks:</strong> Pandas, Numpy, Matpotlib, Plotly, XGBoost <br><br>
+          <strong>LLM/AI Orchestration:</strong> LangChain, LangGraph, OpenAI Agent SDK, Llamaindex, Transformers <br><br>
+          <strong>Security / Auth:</strong> Authlib, FastAPI (OAuth2, JWT) <br><br>
+        </div>
+      </div>
+
+      <!-- AI / LLM -->
+      <div class="table-row">
+        <div>AI / LLM Systems</div>
+        <div>
+          <strong>LLM & AI Capabilities:</strong> OpenAI, Whisper, Gemini (multimodal & transcription), Embeddings, Fine-tuning, Multimodal Processing, Speech-to-text (OpenAI, Gemini, LiveKit), Tool Calling / Function Calling, Agent SDK (handoff & orchestration), Guardrails (input/output validation), Few-shot & Dynamic Prompt Engineering<br><br>
+          <strong>Agentic & RAG Systems:</strong> RAG pipelines (semantic retrieval, vector search), Vector Embeddings, Context-aware retrieval, Knowledge ingestion pipelines, Agent handoff workflows, Multi-agent orchestration, Long-context memory handling, Text-SQL Systems <br><br>
+          <strong>Document Intelligence:</strong>Azure Document Intelligence (custom OCR models), Azure Content Understanding, Azure Field Extraction (structured JSON pipelines), AWS Textract, PyTesseract-based OCR pipelines, Unstructured document parsing & data structuring
+        </div>
+      </div>
+
+      <!-- Databases -->
+      <div class="table-row">
+        <div>Databases</div>
+        <div>
+          <strong>Data Storage:</strong> MySQL, PostgreSQL, MongoDB<br><br>
+          <strong>Caching & Messaging:</strong> Redis (caching, Pub/Sub, job queues)<br><br>
+          <strong>Graph DB:</strong> Neo4j
+        </div>
+      </div>
+
+      <!-- Cloud -->
+      <div class="table-row">
+        <div>Cloud & Infrastructure</div>
+        <div>
+          <strong>AWS:</strong> S3, Step Functions, Textract<br><br>
+          <strong>Azure:</strong> Azure AI Services
+        </div>
+      </div>
+
+      <!-- Tools -->
+      <div class="table-row">
+        <div>Tools & Libraries</div>
+        <div>
+          <strong>Processing:</strong> PyTesseract, OpenCV, FFMPEG, OpenPyXL, python-docx, SMTP<br><br>
+          <strong>Dev Tools:</strong> Tree-sitter, UV, Poetry, Swagger, Postman
+        </div>
+      </div>
+
+      <!-- Architecture -->
+      <div class="table-row">
+        <div>System Architecture</div>
+        <div>
+          <strong>Backend Systems:</strong> WebSockets, Background workers, REST APIs<br><br>
+          <strong>Concurrency:</strong> Parallel & Thread-pool processing<br><br>
+        </div>
+      </div>
+
+      <!-- NEW AUTH SECTION -->
+      <div class="table-row">
+        <div>Identity & Authentication</div>
+        <div>
+          <strong>Biometric Authentication:</strong> Face verification, Voice recognition (audio-based auth)<br><br>
+          <strong>Authorization Systems:</strong> JWT-based auth, Role-based access control (RBAC), Session & Cookie-based auth<br><br>
+          <strong>Security Layers:</strong> OTP verification, secure API authentication, multi-factor authentication (MFA)
+        </div>
+      </div>
+
+      <!-- DevOps -->
+      <div class="table-row">
+        <div>DevOps & Integration</div>
+        <div>
+          <strong>Tools:</strong> Git, GitLab, Docker<br><br>
+          <strong>Integrations:</strong> Tally ERP integration, Browser Extensions
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+    <!-- ---------------------------------------------------------- -->
+
+    <section class="section" id="experience">
+    <div class="section-head reveal">
+      <h2>Experience</h2>
+    </div>
+
+    <article class="experience-block glass reveal">
+
+      <div class="exp-head">
+        <div class="exp-date">Mar 15th, 2024 - Mar 31st, 2026</div>
+        <div>
+          <h3>Junior Programmer Analyst</h3>
+          <div class="company">Thapovan Info Systems | Chennai, India</div>
+        </div>
+      </div>
+
+      <article class="summary-block glass reveal">
+        <p>
+          Backend Python and AI Engineer with 2 years of experience in building and delivering production-grade applications through close collaboration with teams and clients. Experienced in client meetings, requirement analysis, solution design, presentations, onsite conferences, and formal business interactions. Actively contributed to team leadership, application design, problem understanding, and providing effective solutions aligned with business needs.
+        </p>
+      </article>
+      <div class="tech-table glass reveal">
+      <div class="table-header">
+        <div>Pillar</div>
+        <div>Specialization</div>
+      </div>
+
+      <div class="table-row">
+      <div>AI Orchestration & Agentic Design</div>
+      <div>
+        <strong>Autonomous Agent Workflows:</strong> Multi-agent collaboration, task delegation, and hand-off logic.<br><br>
+        <strong>Intelligent Logic Design:</strong> State-driven programming, tool-calling (function calling), and complex decision-making loops.<br><br>
+        <strong>Prompt Engineering:</strong> Dynamic template pipelines, few-shot prompting, and structured input and output guardrails.<br><br>
+        <strong>Context Management:</strong> Semantic retrieval (RAG), vector embeddings, and long-term memory ingestion.
+      </div>
+    </div>
+
+      <div class="table-row">
+      <div>Intelligent Document Processing (IDP) & OCR</div>
+      <div>
+        <strong>Multi-modal Extraction:</strong> Extracting structured data from images, PDFs, and unstructured layouts.<br><br>
+        <strong>Financial Data Analysis:</strong> Automated risk grading, projection modeling, and metric extraction from audited statements.<br><br>
+        <strong>Voice & Audio Intelligence:</strong> Transcription-based auto-population and audio-to-report generation.<br><br>
+        <strong>Multilingual Support:</strong> Automated translation pipelines for cross-border business documents.
+      </div>
+    </div>
+
+      <div class="table-row">
+      <div>Scalable Backend & System Architecture</div>
+      <div>
+        <strong>High-Concurrency Engineering:</strong>Parallel processing, thread pooling, and asynchronous background workers.<br><br>
+        <strong>Real-time Systems:</strong>Live interaction via WebSockets and streaming process status.<br><br>
+        <strong>API & Security:</strong>Design of robust RESTful APIs, JWT authorization, and secure communication protocols.<br><br>
+        <strong>Resource Optimization:</strong>Efficient package management, caching strategies, and independent re-usable module design.
+      </div>
+    </div>
+
+      <div class="table-row">
+      <div>Data Engineering & Analytics</div>
+      <div>
+        <strong>ETL & Ingestion Pipelines:</strong>Real-time data cleaning, transformation, and ingestion from diverse sources.<br><br>
+        <strong>Natural Language to Data:</strong>Text-to-SQL interfaces and automated visualization (charts/graphs) generation.<br><br>
+        <strong>Database Management:</strong>Relational (MySQL, MSSQL, Postgres), NoSQL (MongoDB), and Graph databases (Neo4J).<br><br>
+        <strong>Advanced Data Processing:</strong>Programmatic manipulation of complex spreadsheets and positional data structuring.
+      </div>
+    </div>
+
+      <div class="table-row">
+      <div>Deployment, DevOps & Reliability</div>
+      <div>
+        <strong>Containerization & Orchestration:</strong> Building, deploying, and managing services in Docker.<br><br>
+        <strong>CI/CD & Version Control:</strong> Pipeline-driven deployments and sophisticated git version management.<br><br>
+        <strong>Observability:</strong> Implementation of tracing, monitoring, and health-checking for complex AI workflows.<br><br>
+      </div>
+    </div>
+    </section>
+
+    <section class="section">
+      <div class="split">
+        <article class="meta-card glass reveal">
+          <span class="kicker">Education</span>
+          <h3>Bachelors Of Commerce</h3>
+          <div class="meta-list">
+            <div class="meta-item">2020 -- 2023</div>
+            <div class="meta-item">Shri Krishnaswamy College for Women, Tamil Nadu, India</div>
+          </div>
+        </article>
+        <article class="meta-card glass reveal">
+          <span class="kicker">Certifications & Additional</span>
+          <div class="cert-list">
+            <div class="cert-item"><strong>Data Analytics - Greens Technology (Tableau, SQL, Python)</strong><p><a class="link" href="https://t.ly/DEEE2" target="_blank" rel="noopener noreferrer">Certificate: Data Analytics</a></p></div>
+            <div class="cert-item"><strong>Power BI - Microsoft (Coursera)</strong><p><a class="link" href="https://t.ly/j_FS3" target="_blank" rel="noopener noreferrer">Certificate: Power BI - Certificate</a></p></div>
+            <div class="cert-item"><strong>MS Excel with ChatGPT and AI Tools -- Skill Nation</strong><p><a class="link" href="https://t.ly/XfZVn" target="_blank" rel="noopener noreferrer">Certificate: MS Excel With Chat GPT and AI Tools</a></p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-head reveal">
+        <h2>Launch a conversation</h2>
+      </div>
+      <div class="contact-list">
+        <article class="contact-card glass reveal">
+          <span class="kicker">Email</span>
+          <h3>Primary contact</h3>
+          <div class="contact-item"><a class="link" href="mailto:mkyashomati@gmail.com">mkyashomati@gmail.com</a></div>
+        </article>
+        <article class="contact-card glass reveal">
+          <span class="kicker">LinkedIn</span>
+          <h3>Professional profile</h3>
+          <div class="contact-item"><a class="link" href="https://www.linkedin.com/in/yashomatimk" target="_blank" rel="noopener noreferrer">www.linkedin.com/in/yashomatimk</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  </script>
+</body>
+</html>
